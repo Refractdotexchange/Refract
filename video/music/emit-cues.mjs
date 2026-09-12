@@ -91,6 +91,7 @@ const bespoke = {
   "shielded-flow": { id: "ShieldedFlow", ...timing.SHIELD },
   "private-swap": { id: "PrivateSwap", ...timing.PSWAP },
   "mainnet-live": { id: "MainnetLive", ...timing.MAINNET },
+  "limit-orders": { id: "LimitOrders", ...timing.LIMIT },
 };
 
 const out = path.join(here, "motion-cues.json");

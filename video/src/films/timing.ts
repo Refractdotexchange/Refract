@@ -251,6 +251,37 @@ export const MAINNET = {
   duration: 810,
 } as const;
 
+/**
+ * LIMIT ORDERS — the upcoming feature, so the film says so rather than
+ * implying otherwise.
+ *
+ * The order on screen is built on a real reading taken the day it was made:
+ * 0.05 ETH into USDG paid 126.242791 through Uniswap V4, so a target of 130
+ * is a price that has not arrived yet rather than a number chosen to look
+ * good. Nothing here claims the feature is live.
+ */
+export const LIMIT = {
+  /** The problem, stated before the product. */
+  problem: 16,
+  /** A price line drifting while nobody watches. */
+  chart: 80,
+  /** The order is written. */
+  setPrice: 168,
+  target: 236,
+  /** And left alone. */
+  away: 310,
+  /** Anybody can fill it, which is why no operator is needed. */
+  anyone: 372,
+  /** The price arrives. */
+  fills: 470,
+  filled: 540,
+  /** Coming, not live. */
+  close: 620,
+  line: 676,
+  end: 724,
+  duration: 820,
+} as const;
+
 /** DIMENSIONAL — the camera orbit around an extruded Facet. */
 export const DIMENSIONAL = {
   /** He arrives and the dolly settles. */

@@ -17,10 +17,11 @@ import { OneScreen } from "./films/OneScreen";
 import { ShieldedFlow } from "./films/ShieldedFlow";
 import { PrivateSwap } from "./films/PrivateSwap";
 import { MainnetLive } from "./films/MainnetLive";
+import { LimitOrders } from "./films/LimitOrders";
 import { Dimensional } from "./films/Dimensional";
 import { FacetSpeaks } from "./films/FacetSpeaks";
 import { QuickCuts } from "./films/QuickCuts";
-import { HEAD, FACES, SCREEN, SHIELD, PSWAP, MAINNET, DIMENSIONAL, QUICK } from "./films/timing";
+import { HEAD, FACES, SCREEN, SHIELD, PSWAP, MAINNET, LIMIT, DIMENSIONAL, QUICK } from "./films/timing";
 import voiceCues from "../music/voice-cues.json";
 import { MotionFilm } from "./motion/MotionFilm";
 import { FILMS } from "./motion/script";
@@ -60,6 +61,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ShieldedFlow" component={ShieldedFlow} durationInFrames={SHIELD.duration} {...base} />
       <Composition id="PrivateSwap" component={PrivateSwap} durationInFrames={PSWAP.duration} {...base} />
       <Composition id="MainnetLive" component={MainnetLive} durationInFrames={MAINNET.duration} {...base} />
+      <Composition id="LimitOrders" component={LimitOrders} durationInFrames={LIMIT.duration} {...base} />
 
       {/* Three treatments of the same brand, built to be compared: a camera
           orbiting an extruded Facet, Facet speaking to camera with the lip

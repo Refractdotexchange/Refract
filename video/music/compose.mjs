@@ -1007,6 +1007,64 @@ CUES["refract-mainnet-live"] = (dur) => {
   return mix;
 };
 
+// LIMIT ORDERS — the shape is a wait and then an arrival, so the score spends
+// most of its length withholding and pays once. Ticks under the drifting line
+// because waiting is the feeling, a rise as the price climbs, and one braam
+// when it meets the target.
+CUES["refract-limit-orders"] = (dur) => {
+  const mix = new Mix(dur);
+  const t = B["limit-orders"];
+  const end = s(t.end);
+  const HIT = BEAT * 2;
+
+  const PROBLEM = s(t.problem), CHART = s(t.chart), SET = s(t.setPrice);
+  const TARGET = s(t.target), AWAY = s(t.away), ANYONE = s(t.anyone);
+  const FILLS = s(t.fills), FILLED = s(t.filled), CLOSE = s(t.close), LINE = s(t.line);
+
+  const CHORDS = [
+    [33, 40, 45, 52], [29, 36, 41, 48], [31, 38, 43, 50], [28, 35, 40, 47],
+  ];
+  for (let i = 0, x = 0; x < end; i++, x += 4) {
+    const c = CHORDS[i % CHORDS.length];
+    const span = Math.min(4.4, end - x + 0.4);
+    // Held low through the wait so the fill has somewhere to arrive from.
+    const lift = x < SET ? 0.4 : x < FILLS ? 0.55 : x < CLOSE ? 1 : 0.8;
+    strings(mix, c, x, span, { gain: 0.25 * lift, shape: lift });
+    sub(mix, c[0] - 12, x, span, 0.4 * lift);
+  }
+
+  reverseHit(mix, Math.max(0, PROBLEM - 0.6), 0.6, { gain: 0.2 });
+  taiko(mix, PROBLEM, { gain: 0.42, tone: 56 });
+
+  // The wait. A clock, deliberately, because that is what the picture is doing.
+  for (let x = CHART; x < FILLS; x += BEAT) tick(mix, x, { gain: 0.055, pitch: 3100 });
+  for (let x = CHART; x < FILLS; x += HIT * 2) taiko(mix, x, { gain: 0.2, tone: 60, pan: -0.1 });
+
+  // The order written, and the line it is waiting for.
+  taiko(mix, SET, { gain: 0.32, tone: 62 });
+  bell(mix, 81, TARGET, { gain: 0.1, decay: 1.7 });
+  warmArp(mix, PROG[0].pad, AWAY, { gain: 0.09, step: 0.12 });
+  bell(mix, 76, ANYONE, { gain: 0.085, pan: 0.3, decay: 1.5 });
+
+  // The climb, then the arrival.
+  riser(mix, FILLS, (t.filled - t.fills) / FPS - 0.2, { gain: 0.22 });
+  reverseHit(mix, FILLED - 1.0, 1.0, { gain: 0.3 });
+  braam(mix, 30, FILLED, 2.6, { gain: 0.38 });
+  taiko(mix, FILLED, { gain: 0.68, tone: 48 });
+  [74, 78, 83].forEach((m, i) => bell(mix, m, FILLED + i * 0.09, { gain: 0.12, pan: -0.3 + i * 0.3, decay: 1.3 }));
+
+  for (let x = FILLED + HIT; x < CLOSE; x += HIT) taiko(mix, x, { gain: 0.34, tone: 58, pan: 0.12 });
+
+  // The close: set it and leave, so the music settles rather than climbs again.
+  taiko(mix, CLOSE, { gain: 0.44, tone: 52 });
+  strings(mix, [40, 47, 52], LINE - 0.6, 3.2, { gain: 0.22, shape: 0.7 });
+  reverseHit(mix, end - 0.9, 0.9, { gain: 0.2 });
+  braam(mix, 33, end, Math.max(0.8, dur - end), { gain: 0.18 });
+  taiko(mix, end, { gain: 0.42, tone: 50 });
+  sub(mix, 21, end, Math.max(0.2, dur - end), 0.3);
+  return mix;
+};
+
 for (const [slug, t] of Object.entries(B)) DURATIONS[`refract-${slug}`] = t.duration / FPS;
 
 /* ---------- third-wave instruments ---------------------------------------
