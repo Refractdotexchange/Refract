@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { TokenAvatar } from "./brand";
 import { SafeText } from "./safe-text";
+import { WatchButton } from "./watch-button";
 import { compact, shortAddress, timeAgo } from "@/lib/format";
 import type { Pool } from "@/lib/pools";
 
@@ -150,6 +151,8 @@ export function PoolCard({
         style={{
           display: "flex",
           justifyContent: "space-between",
+          alignItems: "center",
+          gap: 8,
           marginTop: 12,
           paddingTop: 11,
           borderTop: "1px solid var(--line-soft)",
@@ -158,6 +161,7 @@ export function PoolCard({
         }}
       >
         <span>{timeAgo(pool.launchedAt)}</span>
+        <WatchButton address={pool.deployer} role="dev" token={pool.token} small />
         <span>
           {priceUsd != null
             ? `$${priceUsd < 0.01 ? priceUsd.toPrecision(2) : priceUsd.toFixed(4)}`

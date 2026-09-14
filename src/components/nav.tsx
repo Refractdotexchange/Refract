@@ -6,6 +6,7 @@ import { SOCIALS } from "@/lib/chain";
 import { Wordmark } from "./brand";
 import { ThemeToggle } from "./theme-toggle";
 import { WalletButton } from "./wallet-button";
+import { AlertsCount } from "./watch-button";
 
 const LINKS = [
   { href: "/", label: "Swap" },
@@ -13,6 +14,7 @@ const LINKS = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/private", label: "Private" },
   { href: "/rewards", label: "Rewards" },
+  { href: "/alerts", label: "Alerts" },
   { href: "/engine", label: "Engine" },
   { href: "/roadmap", label: "Roadmap" },
 ];
@@ -73,6 +75,7 @@ export function Nav() {
                 }}
               >
                 {l.label}
+                {l.href === "/alerts" && <AlertsCount />}
                 {active && (
                   <span
                     className="spectrum-rule"

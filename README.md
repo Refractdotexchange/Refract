@@ -67,6 +67,14 @@ pool show transfer activity instead of an invented price.
 list, so a token bought minutes ago on a fresh curve still appears. Each position is priced from its
 deepest WETH pool.
 
+**Alerts.** Watch up to 20 wallets or devs and get alerted when one launches a token, buys, sells,
+swaps or moves one. Each transaction is classified from its full receipt rather than a single
+Transfer log, because a dev selling on the launchpad sends tokens to a router that forwards them to
+the curve, so only the rest of the receipt shows a sale. A dev selling a token they launched is
+called out as exactly that. The watchlist lives in the browser; the server answers "what did these
+addresses do since block N" and keeps nothing. Inbound transfers are listed but never notify, since
+anyone can send any wallet a token.
+
 **Rewards.** Scans a wallet's Uniswap `Swap` events where it is the recipient, resolves each pool's
 WETH side so notionals are denominated correctly, and computes accrued cashback at 0.12% of routed
 volume — auditable by anyone against the chain.
@@ -136,6 +144,7 @@ Every route reads chain state directly and returns JSON.
 | `GET /api/history/{address}?window=` | Executed-price series and volume. |
 | `GET /api/portfolio/{address}?window=` | Wallet holdings with marks. |
 | `GET /api/rewards/{address}?window=` | Routed volume and accrued cashback. |
+| `GET /api/watch?a=0x…,0x…&from=` | Launches, buys, sells, swaps and transfers for up to 20 addresses since a block. Omit `from` for a cursor at the head. |
 
 ## Architecture
 
@@ -147,6 +156,7 @@ src/
 │   ├── token/[address]/      Price chart, venues, FDV
 │   ├── portfolio/            Wallet holdings priced from live pools
 │   ├── rewards/              Cashback accrual tracker
+│   ├── alerts/               Wallet and dev watchlist with alerts
 │   └── api/                  Server-side chain reads
 ├── lib/
 │   ├── chain.ts              Chain 4663 definition and verified contract map
@@ -154,6 +164,7 @@ src/
 │   ├── swap.ts               Route → transaction, incl. router-side wrap/unwrap
 │   ├── pools.ts              Launch discovery and curve resolution
 │   ├── rewards.ts            Swap-history scan and accrual
+│   ├── watch.ts              Receipt-based activity scan for watched addresses
 │   └── rpc.ts                Throttle, retry with backoff, TTL cache, raw logs
 ├── hooks/                    Data-fetching hooks
 └── components/               UI, including all generated brand graphics

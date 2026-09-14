@@ -6,6 +6,7 @@ import { WagmiProvider } from "wagmi";
 import { wagmiConfig } from "@/lib/wagmi";
 import { ToastProvider } from "./toast";
 import { SafeModeProvider } from "./safe-text";
+import { WatchProvider } from "./watch-provider";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
@@ -25,7 +26,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
         <SafeModeProvider>
-          <ToastProvider>{children}</ToastProvider>
+          <ToastProvider>
+            <WatchProvider>{children}</WatchProvider>
+          </ToastProvider>
         </SafeModeProvider>
       </QueryClientProvider>
     </WagmiProvider>

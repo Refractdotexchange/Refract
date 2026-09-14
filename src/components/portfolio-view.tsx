@@ -7,6 +7,7 @@ import { useAccount } from "wagmi";
 import { isAddress } from "viem";
 import { TokenAvatar } from "./brand";
 import { SafeText } from "./safe-text";
+import { WatchButton } from "./watch-button";
 import { compact, shortAddress, usd } from "@/lib/format";
 
 type Holding = {
@@ -118,6 +119,9 @@ export function PortfolioView() {
             <div className="mono" style={{ fontSize: 12, color: "var(--muted)" }}>
               {data.nativeEth.toFixed(5)} ETH native · {data.holdings.length} token
               {data.holdings.length === 1 ? "" : "s"} held
+            </div>
+            <div style={{ marginTop: 12 }}>
+              <WatchButton address={data.address} />
             </div>
             {unpriced > 0 && (
               <div className="mono" style={{ fontSize: 11, color: "var(--faint)", marginTop: 8, lineHeight: 1.5 }}>

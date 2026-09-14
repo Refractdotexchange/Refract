@@ -203,7 +203,11 @@ export const PHASES: Phase[] = [
       { label: "More venues as they deploy", note: "The engine's value scales with how many places it can look." },
       { label: "Limit orders" },
       { label: "Multi-hop routing", note: "Better prices on thin pairs, which is where the surplus is largest." },
-      { label: "Launch and clone alerts", note: "Both already run server-side; this is a feed on top." },
+      {
+        label: "Wallet and dev alerts",
+        note: "Live in the browser. Watch up to 20 addresses on the Alerts page and hear when one launches, buys, sells or moves a token, with a dev selling their own token called out as that. The watchlist never leaves your browser, so alerts arrive while a REFRACT tab is open.",
+      },
+      { label: "Launch and clone feed", note: "Every new launch and every new clone as a stream. Discovery already runs server-side; this is the feed on top." },
       { label: "Other chains", note: "Last on purpose. Expanding early only spreads thin liquidity across more surfaces." },
     ],
   },
