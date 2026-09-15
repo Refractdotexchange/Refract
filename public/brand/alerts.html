@@ -1,0 +1,173 @@
+<!doctype html>
+<!--
+  WALLET ALERTS — 1600x900 post card.
+  The feed on the left is a real sequence the alert scanner read from chain
+  4663 on 2026-09-14, not an illustration:
+    0xDF22…4669 launched Pepper (Mini Pepper Brown)   block 63,039,330
+      and bought 103.33M of it in the same transaction
+    0xDF22…4669 sold 103.33M Pepper, holding none      block 63,039,798
+  The gap is stated in blocks, which is what the chain records, rather than
+  converted into seconds that would lean on an average block time.
+  The address stays short on purpose: the card is about the pattern, not a
+  pointer at one wallet.
+-->
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1600px;height:900px;overflow:hidden;background:#000}
+  .stage{position:relative;width:1600px;height:900px;padding:52px 78px 48px;background:
+    radial-gradient(ellipse 56% 90% at 30% 58%, rgba(163,230,53,.14), transparent 62%),
+    radial-gradient(ellipse 40% 70% at 88% 20%, rgba(121,181,32,.09), transparent 64%),
+    radial-gradient(ellipse 30% 40% at 34% 80%, rgba(255,95,86,.07), transparent 66%),
+    #000;}
+  .grid{position:absolute;inset:0;
+    background-image:linear-gradient(rgba(163,230,53,.06) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(163,230,53,.06) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 82% 96% at 50% 50%,#000 26%,transparent 82%);}
+  .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand span{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:25px;
+              letter-spacing:.02em;color:#f2f5ee}
+  .kick{font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:.3em;
+        text-transform:uppercase;color:#67715f;display:flex;align-items:center;gap:14px}
+  .kick .bar{width:44px;height:2px;background:#a3e635;display:inline-block}
+  .pill{display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;
+        font-size:14px;letter-spacing:.26em;text-transform:uppercase;color:#0b1400;
+        background:#a3e635;border-radius:999px;padding:10px 22px;font-weight:600;
+        box-shadow:0 0 42px -10px rgba(163,230,53,.85)}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:#0b1400}
+  .tr{display:flex;align-items:center;gap:26px}
+
+  .head{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;
+        font-size:80px;line-height:.98;letter-spacing:-.05em;color:#f2f5ee;margin-bottom:12px}
+  .head b{background:linear-gradient(96deg,#f8fff0,#e6ffb3 24%,#c9f56e 54%,#a3e635);
+          -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-family:'Space Grotesk',sans-serif;font-size:24px;color:#9ba695;margin-bottom:28px;max-width:980px;line-height:1.35}
+
+  .body{display:flex;gap:22px;flex:1;min-height:0}
+
+  /* the feed, restyled from the Alerts page */
+  .feed{flex:1.25;border-radius:22px;padding:22px 24px;
+        background:rgba(163,230,53,.06);border:1.5px solid rgba(163,230,53,.4);
+        box-shadow:0 0 60px -26px rgba(163,230,53,.55);display:flex;flex-direction:column}
+  .fh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .watching{display:flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:15px;
+            color:#f2f5ee;border:1px solid rgba(163,230,53,.7);background:rgba(163,230,53,.16);
+            border-radius:999px;padding:7px 15px}
+  .watching svg{flex:0 0 auto}
+  .fl{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#67715f}
+
+  .ev{border-radius:14px;padding:15px 18px;background:#141414;border:1px solid rgba(163,230,53,.09)}
+  .ev.sell{border-left:4px solid #ff5f56;background:linear-gradient(90deg,rgba(255,95,86,.09),#141414 42%)}
+  .ev.launch{border-left:4px solid #c9f56e}
+  .el{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .k{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  .sell .k{color:#ff5f56}.launch .k{color:#c9f56e}
+  .t{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;color:#f2f5ee;letter-spacing:-.01em}
+  .t em{font-style:normal;color:#ff8a84}
+  .t .a{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:21px;letter-spacing:-.02em}
+  .b{font-family:'Space Grotesk',sans-serif;font-size:18px;color:#9ba695;margin-top:4px}
+  .m{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#67715f;margin-top:8px;letter-spacing:.04em}
+
+  .gap{display:flex;align-items:center;gap:14px;padding:12px 6px 12px 22px}
+  .gap .line{width:2px;height:34px;background:linear-gradient(#ff5f56,#c9f56e);border-radius:2px;opacity:.7}
+  .gap span{font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:.08em;color:#c9d4bd}
+  .gap b{color:#f2f5ee;font-weight:600}
+
+  .points{flex:1;display:flex;flex-direction:column;gap:13px}
+  .pt{border-radius:17px;padding:17px 22px;background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.09);flex:1}
+  .pl{display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;
+      font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#a3e635;margin-bottom:7px}
+  .pl .d{width:7px;height:7px;border-radius:2px;background:#a3e635;box-shadow:0 0 9px #a3e635}
+  .pb{font-family:'Space Grotesk',sans-serif;font-size:19.5px;color:#c9d4bd;line-height:1.4}
+
+  .foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:22px}
+  .url{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:32px;color:#f2f5ee}
+  .url i{font-style:normal;color:#a3e635}
+  .meta{margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:14px;
+        letter-spacing:.19em;text-transform:uppercase;color:#67715f}
+  .right{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.19em;
+         text-transform:uppercase;color:#67715f;text-align:right;line-height:1.8}
+</style>
+<div class="stage">
+  <div class="grid"></div>
+  <div class="inner">
+    <div class="top">
+      <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <defs><linearGradient id="pm" x1="16" y1="4" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#d2fa8a" stop-opacity=".95"/>
+            <stop offset="100%" stop-color="#4b7a12" stop-opacity=".32"/></linearGradient></defs>
+          <path d="M0.5 14.2 H12" stroke="#f2f5ee" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+          <path d="M16 3.6 L28.6 27.2 H3.4 Z" stroke="url(#pm)" stroke-width="1.7" stroke-linejoin="round" fill="rgba(163,230,53,0.12)"/>
+          <g stroke-width="1.7" stroke-linecap="round">
+            <path d="M18.5 15.4 L32 10.6" stroke="#f8fff0"/><path d="M18.7 16.6 L32 14.2" stroke="#e6ffb3"/>
+            <path d="M18.9 17.8 L32 17.8" stroke="#c9f56e"/><path d="M19.1 19.0 L32 21.4" stroke="#a3e635"/>
+            <path d="M19.3 20.2 L32 25.0" stroke="#79b520"/></g></svg><span>REFRACT</span></div>
+      <div class="tr">
+        <div class="kick"><span class="bar"></span> Wallet alerts &middot; chain 4663</div>
+        <div class="pill"><span class="dot"></span> Live</div>
+      </div>
+    </div>
+
+    <div class="head">Watch the dev.<br><b>Know when they sell.</b></div>
+    <div class="sub">Watch any wallet or dev. When it launches, buys, sells or moves a token, you hear about it within seconds.</div>
+
+    <div class="body">
+      <div class="feed">
+        <div class="fh">
+          <div class="watching">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9f56e" stroke-width="2.2">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="#c9f56e"/>
+            </svg>
+            Watching dev &middot; 0xDF22&hellip;4669
+          </div>
+          <div class="fl">Read from chain</div>
+        </div>
+
+        <div class="ev launch">
+          <div class="el"><span class="k">Launch</span><span class="t"><span class="a">0xDF22&hellip;4669</span> launched Pepper</span></div>
+          <div class="b">Bought 103.33M in the same transaction.</div>
+          <div class="m">block 63,039,330</div>
+        </div>
+
+        <div class="gap"><div class="line"></div><span><b>468 blocks</b> later</span></div>
+
+        <div class="ev sell">
+          <div class="el"><span class="k">Sell</span><span class="t"><span class="a">0xDF22&hellip;4669</span> <em>sold their own token</em>: 103.33M Pepper</span></div>
+          <div class="b">Holds none now.</div>
+          <div class="m">block 63,039,798</div>
+        </div>
+      </div>
+
+      <div class="points">
+        <div class="pt">
+          <div class="pl"><span class="d"></span> One tap on any pool</div>
+          <div class="pb">Watch dev sits on every pool card, and it remembers which token is theirs, so a dump is called a dump.</div>
+        </div>
+        <div class="pt">
+          <div class="pl"><span class="d"></span> Read from the receipt</div>
+          <div class="pb">A dev selling through the launchpad router still shows as a sale, because the whole transaction is checked.</div>
+        </div>
+        <div class="pt">
+          <div class="pl"><span class="d"></span> No account, nothing stored</div>
+          <div class="pb">Your watchlist lives in your browser. Our server keeps no list of who watches whom.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div>
+        <div class="url">refract.exchange<i>/alerts</i></div>
+        <div class="meta">Launches &middot; buys &middot; sells &middot; transfers</div>
+      </div>
+      <div class="right">Up to 20 wallets<br>Alerts while a tab is open</div>
+    </div>
+  </div>
+</div>
